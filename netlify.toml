@@ -1,0 +1,6 @@
+# Redirect legacy Netlify mirror to primary portfolio domain
+[[redirects]]
+  from = "/*"
+  to = "https://manthanank.dev/:splat"
+  status = 301
+  force = true
