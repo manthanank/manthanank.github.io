@@ -1,3 +1,12 @@
+## [1.23.3](https://github.com/manthanank/manthanank.github.io/compare/v1.23.2...v1.23.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* harden Dockerfile/CI, fix contrast and modal leak, sync links and llms.txt ([4aac73b](https://github.com/manthanank/manthanank.github.io/commit/4aac73ba65660506304882e42696b93142fd0c9e))
+
+
+
 ## [1.23.2](https://github.com/manthanank/manthanank.github.io/compare/v1.23.1...v1.23.2) (2026-11-03)
 
 
@@ -31,15 +40,6 @@
 ### Features
 
 * add Umami analytics tracking script to index.html ([c468363](https://github.com/manthanank/manthanank.github.io/commit/c468363f0beb872517e9a9e53982401c7a9ee459))
-
-
-
-# [1.21.0](https://github.com/manthanank/manthanank.github.io/compare/v1.20.0...v1.21.0) (2024-09-11)
-
-
-### Features
-
-* Update career section in data.json and about me section in index.html ([d8bdc9f](https://github.com/manthanank/manthanank.github.io/commit/d8bdc9fbe902a296169b4428299905b0df25699a))
 
 
 
