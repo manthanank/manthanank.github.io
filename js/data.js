@@ -1,5 +1,10 @@
 fetch("data.json")
-  .then((response) => response.json())
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} loading data.json`);
+    }
+    return response.json();
+  })
   .then((data) => {
     const { resumeUrl, skills, skillGroups, socialLinks, career, education, projects, testimonials } =
       data;
@@ -142,7 +147,7 @@ fetch("data.json")
         // Create project thumbnail with link to modal
         projectItem.innerHTML = `
           <a href="#modal-${project.id}" class="folio-item__thumb" aria-label="${project.title} project">
-            <img src="${project.image}" srcset="${project.image}, ${project.image}" alt="${project.title}" width="100%" height="100%" />
+            <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" />
           </a>
         `;
 
@@ -193,16 +198,23 @@ fetch("data.json")
 
         folioLinks.forEach(function (link) {
           let modalbox = link.getAttribute("href");
+          let escHandler = null;
           let instance = basicLightbox.create(
             document.querySelector(modalbox),
             {
               onShow: function (instance) {
-                document.addEventListener("keydown", function (evt) {
-                  evt = evt || window.event;
-                  if (evt.keyCode === 27) {
+                escHandler = function (evt) {
+                  if (evt.key === "Escape") {
                     instance.close();
                   }
-                });
+                };
+                document.addEventListener("keydown", escHandler);
+              },
+              onClose: function () {
+                if (escHandler) {
+                  document.removeEventListener("keydown", escHandler);
+                  escHandler = null;
+                }
               },
             }
           );
@@ -281,4 +293,12 @@ fetch("data.json")
     renderProjects(projects);
     renderTestimonials(testimonials); // Add this line to render testimonials
   })
-  .catch((error) => console.error("Error fetching JSON:", error));
+  .catch((error) => {
+    console.error("Error fetching JSON:", error);
+    const portfolioContainer = document.querySelector(".folio-list");
+    if (portfolioContainer) {
+      const msg = document.createElement("p");
+      msg.textContent = "Unable to load portfolio data. Serve this site over HTTP (e.g., npx serve) or visit https://manthanank.dev.";
+      portfolioContainer.replaceChildren(msg);
+    }
+  });

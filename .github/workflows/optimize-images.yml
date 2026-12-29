@@ -1,7 +1,6 @@
 name: Optimize Images
 
 on:
-  # Run on PRs and pushes to main
   push:
     branches: [ main ]
     paths:
@@ -15,8 +14,11 @@ on:
       - '**.jpeg'
       - '**.png'
       - '**.webp'
-  # Allow manual triggers
   workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   optimize:
@@ -24,17 +26,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Optimize images
+        # Note: Replace @main with a verified commit SHA from calibreapp/image-actions before enabling on PRs from forks.
         uses: calibreapp/image-actions@main
         with:
-          # Ignore images in node_modules and specific asset folders if needed
           ignorePaths: 'node_modules/**'
           compressOnly: true
-          
+
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v5
+        uses: peter-evans/create-pull-request@v7
         with:
           title: 'Optimize images'
           branch: optimize-images

@@ -49,7 +49,11 @@ The portfolio includes various projects I've worked on, such as:
 To run this portfolio locally:
 
 1. Clone this repository
-2. Open `index.html` in your browser
+2. Serve the folder over HTTP (required so `fetch("data.json")` works), e.g.:
+   ```bash
+   npx serve .
+   ```
+   and open the printed local URL in your browser.
 
 Or simply visit the live version at [manthanank.github.io](https://manthanank.github.io/)
 

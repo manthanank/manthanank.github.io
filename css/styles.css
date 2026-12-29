@@ -3907,7 +3907,7 @@ button.btn--pill {
   background-color: var(--color-gray-17);
   padding-top: calc(6 * var(--space));
   padding-bottom: var(--vspace-4);
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .s-about h3 {
@@ -3927,7 +3927,7 @@ button.btn--pill {
 }
 
 .s-about__content-bottom a {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .s-about__content-bottom a:hover,
@@ -3955,6 +3955,7 @@ button.btn--pill {
 .s-about__content-bottom .btn--download:focus {
   background-color: var(--color-2);
   border-color: var(--color-2);
+  color: white;
 }
 
 .s-about__content-bottom .btn--download:hover svg path,
@@ -4255,7 +4256,7 @@ button.btn--pill {
 }
 
 .modal-popup__details {
-  background-color: rgba(0, 0, 0, 0.3);
+  background-color: rgba(0, 0, 0, 0.82);
   font-size: var(--text-sm);
   line-height: calc(var(--vspace-1_5) - 2px);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -4576,7 +4577,7 @@ button.btn--pill {
 .contact-block__header {
   font-size: 2.2rem;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.72);
   margin-top: 0;
   margin-bottom: 0.2rem;
 }
@@ -4647,8 +4648,26 @@ button.btn--pill {
   background-color: var(--color-gray-18);
   padding-top: var(--vspace-1);
   padding-bottom: var(--vspace-3);
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.68);
   position: relative;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--color-1);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .s-footer .row {

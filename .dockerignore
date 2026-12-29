@@ -1,0 +1,9 @@
+.git
+.github
+Dockerfile
+netlify.toml
+README.md
+CHANGELOG.md
+LICENSE
+releases.json
+.gitignore
