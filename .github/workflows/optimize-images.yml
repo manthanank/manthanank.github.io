@@ -29,8 +29,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Optimize images
-        # Note: Replace @main with a verified commit SHA from calibreapp/image-actions before enabling on PRs from forks.
-        uses: calibreapp/image-actions@main
+        # Pinned to verified HEAD commit SHA of calibreapp/image-actions
+        uses: calibreapp/image-actions@66830b91455640a2f36fd66cec124187d8edd297
         with:
           ignorePaths: 'node_modules/**'
           compressOnly: true
