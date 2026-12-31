@@ -1,3 +1,28 @@
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeUrl(raw) {
+  const value = String(raw ?? "").trim();
+  if (!value) return "#";
+  if (value.startsWith("#") || (value.startsWith("/") && !value.startsWith("//"))) return value;
+  if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return value;
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:" || parsed.protocol === "mailto:") {
+      return parsed.toString();
+    }
+    return "#";
+  } catch {
+    return "#";
+  }
+}
+
 fetch("data.json")
   .then((response) => {
     if (!response.ok) {
@@ -11,7 +36,7 @@ fetch("data.json")
 
     // Set resume link dynamically
     const resumeEl = document.getElementById("resume");
-    if (resumeEl && resumeUrl) resumeEl.href = resumeUrl;
+    if (resumeEl && resumeUrl) resumeEl.href = safeUrl(resumeUrl);
 
     // Render Skills
     function renderSkills(skills) {
@@ -20,10 +45,11 @@ fetch("data.json")
       skillsList.innerHTML = "";
       const fragment = document.createDocumentFragment();
       skills.forEach((skill) => {
+        const pct = Math.min(100, Math.max(0, Math.round(Number(skill.percentage) || 0)));
         const li = document.createElement("li");
         li.innerHTML = `
-          <div class="progress percent${skill.percentage}"></div>
-          <strong>${skill.name}</strong>
+          <div class="progress percent${pct}"></div>
+          <strong>${escapeHtml(skill.name)}</strong>
         `;
         fragment.appendChild(li);
       });
@@ -35,7 +61,7 @@ fetch("data.json")
       const container = document.querySelector(".skill-groups");
       if (!container || !groups || !groups.length) return;
       container.innerHTML = groups
-        .map((g) => `<p><strong>${g.group}:</strong> ${g.items.join(", ")}</p>`)
+        .map((g) => `<p><strong>${escapeHtml(g.group)}:</strong> ${(g.items || []).map(escapeHtml).join(", ")}</p>`)
         .join("");
     }
 
@@ -46,15 +72,18 @@ fetch("data.json")
       if (heroSocial) heroSocial.innerHTML = "";
       if (footerSocial) footerSocial.innerHTML = "";
       links.forEach((link) => {
+        const url = escapeHtml(safeUrl(link.url));
+        const platform = escapeHtml(link.platform);
+        const icon = String(link.icon || "").replace(/[^a-z0-9-]/gi, "");
         if (heroSocial) {
           heroSocial.innerHTML += `
-            <a href="${link.url}" aria-label="${link.platform} link"><i class="fab fa-${link.icon}" aria-hidden="true"></i></a>
+            <a href="${url}" rel="noopener noreferrer" aria-label="${platform} link"><i class="fab fa-${icon}" aria-hidden="true"></i></a>
           `;
         }
         if (footerSocial) {
           footerSocial.innerHTML += `
             <li>
-              <a href="${link.url}" aria-label="${link.platform} link"><i class="fab fa-${link.icon}" aria-hidden="true"></i></a>
+              <a href="${url}" rel="noopener noreferrer" aria-label="${platform} link"><i class="fab fa-${icon}" aria-hidden="true"></i></a>
             </li>
           `;
         }
@@ -72,16 +101,16 @@ fetch("data.json")
         careerSection.innerHTML += `
           <div class="experience-block">
             <div class="experience-block__header">
-              <h4 class="h3">${job.company}</h4>
+              <h4 class="h3">${escapeHtml(job.company)}</h4>
               <p class="experience-block__header-meta">
-                <span>${job.position}</span>
+                <span>${escapeHtml(job.position)}</span>
                 <span class="experience-block__header-date">
-                  ${job.startDate} - ${job.endDate}
+                  ${escapeHtml(job.startDate)} - ${escapeHtml(job.endDate)}
                 </span>
               </p>
             </div>
             <p>
-              ${job.description}
+              ${escapeHtml(job.description)}
             </p>
           </div>
         `;
@@ -113,15 +142,15 @@ fetch("data.json")
         block.className = "experience-block";
         block.innerHTML = `
           <div class="experience-block__header">
-            <h4 class="h3">${edu.institution}</h4>
+            <h4 class="h3">${escapeHtml(edu.institution)}</h4>
             <p class="experience-block__header-meta">
-              <span>${edu.degree}</span>
+              <span>${escapeHtml(edu.degree)}</span>
               <span class="experience-block__header-date">
-                ${edu.startYear} - ${edu.endYear}
+                ${escapeHtml(edu.startYear)} - ${escapeHtml(edu.endYear)}
               </span>
             </p>
           </div>
-          <p>${edu.description}</p>
+          <p>${escapeHtml(edu.description)}</p>
         `;
         eduList.appendChild(block);
       });
@@ -140,14 +169,20 @@ fetch("data.json")
 
       // Create projects list
       projects.forEach((project) => {
+        const safeId = String(project.id || "").replace(/[^a-zA-Z0-9_-]/g, "");
+        const safeTitle = escapeHtml(project.title);
+        const safeImage = escapeHtml(safeUrl(project.image));
+        const safeDesc = escapeHtml(project.description);
+        const safeLink = escapeHtml(safeUrl(project.link));
+
         // Create project item
         const projectItem = document.createElement("div");
         projectItem.className = "column folio-item";
 
         // Create project thumbnail with link to modal
         projectItem.innerHTML = `
-          <a href="#modal-${project.id}" class="folio-item__thumb" aria-label="${project.title} project">
-            <img src="${project.image}" alt="${project.title}" loading="lazy" decoding="async" />
+          <a href="#modal-${safeId}" class="folio-item__thumb" aria-label="${safeTitle} project">
+            <img src="${safeImage}" alt="${safeTitle}" loading="lazy" decoding="async" />
           </a>
         `;
 
@@ -156,28 +191,28 @@ fetch("data.json")
 
         // Create modal for the project
         const modalContainer = document.createElement("div");
-        modalContainer.id = `modal-${project.id}`;
+        modalContainer.id = `modal-${safeId}`;
         modalContainer.style.display = "none";
 
         // Create modal content
         let techStackHtml = "";
         if (project.technologies && project.technologies.length) {
           techStackHtml = project.technologies
-            .map((tech) => `<li>${tech}</li>`)
+            .map((tech) => `<li>${escapeHtml(tech)}</li>`)
             .join("");
         }
 
         modalContainer.innerHTML = `
           <div class="modal-popup">
-            <img src="${project.image}" alt="${project.title}" />
+            <img src="${safeImage}" alt="${safeTitle}" />
             <div class="modal-popup__desc">
-              <h5>${project.title}</h5>
-              <p>${project.description}</p>
+              <h5>${safeTitle}</h5>
+              <p>${safeDesc}</p>
               <ul class="modal-popup__cat">
                 ${techStackHtml}
               </ul>
             </div>
-            <a href="${project.link}" class="modal-popup__details" target="_blank" rel="noopener noreferrer">Project link</a>
+            <a href="${safeLink}" class="modal-popup__details" target="_blank" rel="noopener noreferrer">Project link</a>
           </div>
         `;
 

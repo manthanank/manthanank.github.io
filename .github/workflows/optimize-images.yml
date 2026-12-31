@@ -8,12 +8,6 @@ on:
       - '**.jpeg'
       - '**.png'
       - '**.webp'
-  pull_request:
-    paths:
-      - '**.jpg'
-      - '**.jpeg'
-      - '**.png'
-      - '**.webp'
   workflow_dispatch:
 
 permissions:
