@@ -1,3 +1,12 @@
+## [1.23.4](https://github.com/manthanank/manthanank.github.io/compare/v1.23.3...v1.23.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* escape dynamic DOM data, tighten workflow triggers/staging, and improve menu a11y ([7f8d127](https://github.com/manthanank/manthanank.github.io/commit/7f8d12713eba9fa4345f979975753cbd50f23ba3))
+
+
+
 ## [1.23.3](https://github.com/manthanank/manthanank.github.io/compare/v1.23.2...v1.23.3) (2026-12-29)
 
 
@@ -31,15 +40,6 @@
 ### Features
 
 * Introduce Ceevee stylesheet and main JavaScript, updating HTML and data for website design and interactivity. ([f605b15](https://github.com/manthanank/manthanank.github.io/commit/f605b15224522b7ee30ecbd952edb5c1e143ca19))
-
-
-
-# [1.22.0](https://github.com/manthanank/manthanank.github.io/compare/v1.21.0...v1.22.0) (2026-02-23)
-
-
-### Features
-
-* add Umami analytics tracking script to index.html ([c468363](https://github.com/manthanank/manthanank.github.io/commit/c468363f0beb872517e9a9e53982401c7a9ee459))
 
 
 
